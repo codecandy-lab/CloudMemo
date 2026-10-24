@@ -65,7 +65,8 @@ struct ContentView: View {
     /// 自分のメモの置き場。users/{uid}/memos の下に 1 件ずつ入る
     private var memosRef: CollectionReference? {
         guard let uid else { return nil }
-        return db.collection("users").document(uid).collection("memos")
+        let user = db.collection("users").document(uid)
+        return user.collection("memos")
     }
 
     /// 1 件のメモを書き込む（addDocument）。ID は Firestore が付ける
